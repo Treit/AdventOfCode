@@ -15,11 +15,23 @@ public class Day_01_Original : IPuzzle
 
     public static string Part1(string[] input)
     {
-        return "0";
+        return input
+        .CountBy(x => x)
+        .OrderByDescending(x => x.Value)
+        .Take(3)
+        .Select(x => int.Parse(x.Key))
+        .Aggregate((x, y) => x * y)
+        .ToString();
     }
 
     public static string Part2(string[] input)
     {
-        return "0";
+        return input
+        .CountBy(x => x)
+        .OrderBy(x => x.Value)
+        .Take(3)
+        .Select(x => int.Parse(x.Key))
+        .Aggregate((x, y) => x * y)
+        .ToString();
     }
 }

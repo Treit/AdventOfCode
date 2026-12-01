@@ -113,7 +113,7 @@ public class Day_07_Original : IPuzzle
     }
 }
 
-internal class WorldHelper(char[] world, int stride)
+internal sealed class WorldHelper(char[] world, int stride)
 {
     public char GetCharAt(int row, int col)
     {

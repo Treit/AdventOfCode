@@ -10,9 +10,9 @@ namespace AdventOfCode.Runner;
 
 public class PuzzleRunner
 {
-    private readonly IReadOnlyList<PuzzleModel> _puzzles;
-    private readonly MethodInfo _runMethod;
-    private readonly Type _benchmarkClass;
+    private readonly IReadOnlyList<PuzzleModel> _puzzles = GetAllPuzzles();
+    private readonly MethodInfo _runMethod = typeof(PuzzleRunner).GetMethod(nameof(RunPuzzle), BindingFlags.Static | BindingFlags.NonPublic)!;
+    private readonly Type _benchmarkClass = typeof(PuzzleBenchmarkRunner<>);
 
     private static readonly Assembly[] s_assemblies =
     [
@@ -29,13 +29,6 @@ public class PuzzleRunner
         Assembly.GetAssembly(typeof(Puzzles._2025.Day_01_Original))!,
         Assembly.GetAssembly(typeof(Puzzles._2026.Day_01_Original))!,
     ];
-
-    public PuzzleRunner()
-    {
-        _puzzles = GetAllPuzzles();
-        _runMethod = GetType().GetMethod(nameof(RunPuzzle), BindingFlags.Static | BindingFlags.NonPublic)!;
-        _benchmarkClass = typeof(PuzzleBenchmarkRunner<>);
-    }
 
     public IReadOnlyCollection<PuzzleModel> Puzzles => _puzzles;
 
@@ -102,8 +95,6 @@ public class PuzzleRunner
         sw.Stop();
         var elapsed = sw.Elapsed;
 
-        // run twice to get better timings
-        /*
         if (elapsed < TimeSpan.FromMilliseconds(500))
         {
             sw.Restart();
@@ -111,7 +102,6 @@ public class PuzzleRunner
             sw.Stop();
             elapsed = sw.Elapsed;
         }
-        */
         return new PuzzleResult(puzzleInfo, part1, part2, elapsed);
     }
 }

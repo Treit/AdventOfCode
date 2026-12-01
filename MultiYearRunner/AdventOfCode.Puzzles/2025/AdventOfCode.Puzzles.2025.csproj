@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <RootNamespace>AdventOfCode.Puzzles._2024</RootNamespace>
+    <RootNamespace>AdventOfCode.Puzzles._2025</RootNamespace>
     <NoWarn>MA0008</NoWarn>
   </PropertyGroup>
 

@@ -79,7 +79,7 @@ public class Day_02_Second : IPuzzle
         return input.Split(' ').Select(int.Parse).ToArray();
     }
 
-    private static bool AllIncreasing(Span<int> input)
+    private static bool AllIncreasing(ReadOnlySpan<int> input)
     {
         var last = -1;
 
@@ -108,7 +108,7 @@ public class Day_02_Second : IPuzzle
         return true;
     }
 
-    private static bool AllDecreasing(Span<int> input)
+    private static bool AllDecreasing(ReadOnlySpan<int> input)
     {
         var last = -1;
 

@@ -30,20 +30,25 @@ public sealed class PuzzleInputProvider
             })
         {
             BaseAddress = baseAddress,
-            /*
             DefaultRequestHeaders =
             {
-                { "User-Agent", ".NET/7.0 (https://github.com/viceroypenguin/adventofcode by stuart@turner-isageek.com)" },
-            },*/
+                { "User-Agent", ".NET/11.0 (https://github.com/viceroypenguin/adventofcode by stuart@turner-isageek.com)" },
+            },
         };
     }
 
     public PuzzleInput GetRawInput(int year, int day)
     {
-        var inputFile = @$"Inputs\{year}\day{day:00}.input.txt";
+        var inputFile = Path.Combine("Inputs", $"{year}", $"day{day:00}.input.txt");
         _ = Directory.CreateDirectory(Path.GetDirectoryName(inputFile)!);
+
         if (!File.Exists(inputFile))
         {
+            if (DateTimeOffset.Now < new DateTimeOffset(year, 12, day, 0, 0, 0, TimeSpan.FromHours(-5)))
+            {
+                throw new InvalidOperationException("Puzzle has not been released yet.");
+            }
+
             var response = _httpClient.GetAsync($"{year}/day/{day}/input")
                 .GetAwaiter()
                 .GetResult();
