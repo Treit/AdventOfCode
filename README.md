@@ -1,4 +1,4 @@
 # AdventOfCode
 Advent of code solutions.
 
-The [Rust runner](RustRunner/README.md) shares puzzle inputs with the C# runner in `MultiYearRunner`.
+The [.NET runner](MultiYearRunner/README.md) and [Rust runner](RustRunner/README.md) share puzzle inputs.
