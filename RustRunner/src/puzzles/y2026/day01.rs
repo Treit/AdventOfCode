@@ -1,6 +1,5 @@
 use anyhow::{Result};
 use itertools::Itertools;
-use std::cmp::Reverse;
 
 use crate::Answers;
 use crate::input::PuzzleInput;

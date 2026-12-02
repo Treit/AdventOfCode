@@ -62,7 +62,26 @@ cargo run --release -- -y 2015 -d 1 --offline
 
 ## Add a day or variant
 
-Implement a solver in `src\puzzles\y2026\day01.rs`. Solvers borrow the input and return both answers:
+From this directory, create and register the next day for the current year:
+
+```powershell
+.\new-day.ps1
+```
+
+The script selects the day after the highest existing `dayNN.rs` file, or day 1 for a new year. You can also choose the day and year explicitly:
+
+```powershell
+.\new-day.ps1 -Year 2026 -Day 2
+cargo run --release -- -y 2026 -d 2 -o
+```
+
+The script creates `src\puzzles\y2026\day02.rs`, declares the day in `y2026\mod.rs`, and registers its Original implementation in `src\puzzles\mod.rs`. For a new year, it also creates the year directory and declares the year module. Existing puzzle files are never overwritten. Use `-WhatIf` to preview without writing. The script works independently of the shell's working directory.
+
+The starter has an `original` function that calls private `part1` and `part2` functions. Each part returns `String` and starts with a `todo!()` placeholder that panics until you implement it. Input downloads remain part of the runner, so scaffolding does not need a cookie and can run before a puzzle releases.
+
+Rust does not discover source files by filename alone. `pub mod day02;` includes that day's file in its year module. `pub mod y2026;` includes the year module in the puzzle library. The registry associates a solver function with its year, day, and variant for listing, execution, interactive selection, and benchmarking. The script updates all three connections.
+
+Solvers borrow the input and return both answers:
 
 ```rust
 use anyhow::Result;
@@ -71,27 +90,37 @@ use crate::Answers;
 use crate::input::PuzzleInput;
 
 pub fn original(input: &PuzzleInput) -> Result<Answers> {
-    let count = input.lines()?.count();
-    Ok(Answers::new(count, input.bytes().len()))
+    let part_one = part1(input);
+    let part_two = part2(input);
+
+    Ok(Answers::new(part_one, part_two))
+}
+
+fn part1(_input: &PuzzleInput) -> String {
+    todo!("Implement part 1")
+}
+
+fn part2(_input: &PuzzleInput) -> String {
+    todo!("Implement part 2")
 }
 ```
 
 This example shows the interface, not a puzzle solution. `input.text()?`, `input.bytes()`, and `input.lines()?` borrow the same input buffer. Text and line access require UTF-8. Input is not trimmed automatically.
 
-For day 2, add `day02.rs`, add `pub mod day02;` to that year's `mod.rs`, and add an entry to `src\puzzles\mod.rs`:
+For another implementation of an existing day, add a function to the day's file and register it in `src\puzzles\mod.rs` with another variant:
 
 ```rust
 Puzzle {
     year: 2026,
     day: 2,
-    variant: Variant::Original,
-    solve: y2026::day02::original,
+    variant: Variant::Fastest,
+    solve: y2026::day02::fastest,
 },
 ```
 
-For another year, add a year directory and declare its module in `src\puzzles\mod.rs`. For another implementation, register another function with the same year and day and a different `Variant`. The registry drives listing, execution, interactive selection, and benchmarks. Keep each year/day/variant combination unique.
+Keep each year/day/variant combination unique. Available variants are `Original`, `Fastest`, and `CleanedUp`.
 
-There is no daily configuration to advance. Add the module and registry entry, then change `--day` or select the new day interactively.
+There is no daily configuration to advance. Run the bootstrap command, implement the generated solver, then select the new day with `--day` or the interactive menu.
 
 ## Benchmarks
 
