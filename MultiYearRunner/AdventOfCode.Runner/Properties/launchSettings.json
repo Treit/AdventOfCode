@@ -2,8 +2,8 @@
   "profiles": {
     "AdventOfCode.Runner": {
       "commandName": "Project",
-      "commandLineArgs": "-y 2026 -d 2",
-      "workingDirectory": "$(ProjectDir)"
+      "commandLineArgs": "-y 2026 -d 3",
+      "workingDirectory": "$(ProjectDir).."
     }
   }
 }
