@@ -97,7 +97,63 @@ public sealed class Day_03_Original : IPuzzle
 
     private static string Part2(string[] input)
     {
-        return "foo";
+        var trees = new HashSet<(int, int)>();
+        var grid = GetGrid(input);
+
+        for (var i = 0; i < grid.Length; i++)
+        {
+            for (var j = 0; j < grid[i].Length; j++)
+            {
+                if (grid[i][j] == '#')
+                {
+                    trees.Add((i, j));
+                }
+            }
+        }
+
+        // We have all trees in the grid in a HashSet for convenient lookup.
+        // Algorithm: For every two trees, draw a line between them. This is done
+        // by computing the 'displacement vector' between the row and column of each.
+        // This vector is represnted by a row delta and a column delta.
+        // Next rotate that vector 90 degrees clockwise - the rotated row delta is
+        // the the column delta. The rotated column delta is the negation
+        // of the row delta. Add those deltas to the first corner to find the second corner.
+        // Repeat to find the third corner.
+        var result = 0;
+
+        foreach (var treeA in trees)
+        {
+            foreach (var treeB in trees)
+            {
+                if (treeA == treeB)
+                {
+                    continue;
+                }
+
+                var rowDiff = treeB.Item1 - treeA.Item1;
+                var colDiff = treeB.Item2 - treeA.Item2;
+
+                // Rotate 90 degrees
+                var rotatedRowDiff = colDiff;
+                var rotatedColDiff = -rowDiff;
+                var treeC = (treeB.Item1 + rotatedRowDiff, treeB.Item2 + rotatedColDiff);
+
+                // Rotate another 90 degrees
+                var rotatedRowDiff2 = rotatedColDiff;
+                var rotatedColDiff2 = -rotatedRowDiff;
+
+                var treeD = (treeC.Item1 + rotatedRowDiff2, treeC.Item2 + rotatedColDiff2);
+
+                if (trees.Contains(treeC) && trees.Contains(treeD))
+                {
+                    result++;
+                }
+            }
+        }
+
+        result /= 4;
+
+        return result.ToString();
     }
 
     private static char[][] GetGrid(string[] input)
